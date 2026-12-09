@@ -34,6 +34,9 @@ class ProfileSpider(scrapy.Spider):
 
     custom_settings = {
         "USER_AGENT": "NativeArchive/0.1 (+https://aogamers.net) Scrapy",
+        # Plain HTTP spider: do not route requests through Zyte API, which
+        # needs a key that is not available for every Scrapy Cloud project.
+        "ZYTE_API_ENABLED": False,
         "ROBOTSTXT_OBEY": True,
         "DOWNLOAD_DELAY": 0.5,
         "CONCURRENT_REQUESTS_PER_DOMAIN": 2,
