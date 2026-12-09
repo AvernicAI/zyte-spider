@@ -1,7 +1,9 @@
 from itemadapter import ItemAdapter
 from zyte_common_items import ZyteItemAdapter
 
-ItemAdapter.ADAPTER_CLASSES.appendleft(ZyteItemAdapter)
+# Assign a new sequence instead of mutating in place: itemadapter >= 0.14
+# exposes ADAPTER_CLASSES as an immutable tuple, older versions as a deque.
+ItemAdapter.ADAPTER_CLASSES = (ZyteItemAdapter, *ItemAdapter.ADAPTER_CLASSES)
 
 BOT_NAME = "zyte_spider_templates_project"
 
